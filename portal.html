@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS Cyber Defence Portal | J.A.R.V.I.S. vs U.L.T.R.O.N.</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Dynamic 3D Background Stage -->
+  <div class="bg3d-stage" aria-hidden="true">
+    <div id="bg3d-layer" class="bg3d-layer"></div>
+    <div class="bg3d-scrim"></div>
+    <canvas id="bg3d-particles"></canvas>
+  </div>
+
+  <div class="app-layer">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="flex-row">
+        <button class="btn btn-sm mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button>
+        <a href="index.html" class="brand" style="color:inherit; text-decoration:none;">
+          <div class="brand-logo">🛡️</div>
+          <div>
+            <span data-i18n="brand_title">AEGIS CYBER DEFENCE</span>
+            <span class="brand-sub" data-i18n="brand_sub">J.A.R.V.I.S. vs U.L.T.R.O.N. Protocol</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="backend-mode-pill" class="badge badge-info" title="Active Execution Mode">⚡ Local + Ready</span>
+        <span class="badge badge-info" title="Current 3D Scene">🎥 <span id="active-3d-label">Holographic Telemetry</span></span>
+        <span id="session-user-pill" class="badge badge-safe">👤 Guest (Demo)</span>
+
+        <select id="lang-select-portal" class="select-compact lang-select" aria-label="Language">
+          <option value="en">🌐 English</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+        </select>
+
+        <button class="btn btn-sm" type="button" onclick="toggleTheme()">🌙 <span data-i18n="theme_toggle">Theme</span></button>
+        <button class="btn btn-sm btn-sos" type="button" onclick="openSosModal()">🚨 <span data-i18n="btn_sos">Emergency Help (SOS)</span></button>
+      </div>
+    </header>
+
+    <div class="portal-shell">
+      <!-- Sidebar Navigation -->
+      <aside id="portal-sidebar" class="sidebar">
+        <a href="index.html" class="nav-item">🏠 <span data-i18n="nav_welcome">Welcome Home</span></a>
+
+        <div class="nav-group-label">Command &amp; Defence</div>
+        <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')">📊 <span data-i18n="nav_dashboard">Dashboard</span></button>
+        <button class="nav-item" data-view="defence" onclick="navigate('defence')">⚡ <span data-i18n="nav_defence">J.A.R.V.I.S. vs U.L.T.R.O.N.</span></button>
+        <button class="nav-item" data-view="riskboard" onclick="navigate('riskboard')">🌐 <span data-i18n="nav_riskboard">Risk Board</span></button>
+        <button class="nav-item" data-view="instructions" onclick="navigate('instructions')">📋 <span data-i18n="nav_instructions">Instructions Board</span></button>
+
+        <div class="nav-group-label">Security Analyzers</div>
+        <button class="nav-item" data-view="checker" onclick="navigate('checker')">🔍 <span data-i18n="nav_checker">Suspicious Activity Checker</span></button>
+        <button class="nav-item" data-view="qr" onclick="navigate('qr')">📱 <span data-i18n="nav_qr">QR Code Scanner</span></button>
+        <button class="nav-item" data-view="email" onclick="navigate('email')">✉️ <span data-i18n="nav_email">Email Header Analyzer</span></button>
+        <button class="nav-item" data-view="password" onclick="navigate('password')">🔑 <span data-i18n="nav_password">Password Strength Checker</span></button>
+
+        <div class="nav-group-label">Reporting &amp; Community</div>
+        <button class="nav-item" data-view="report" onclick="navigate('report')">🚨 <span data-i18n="nav_report">Report Cyber Crime</span></button>
+        <button class="nav-item" data-view="tracking" onclick="navigate('tracking')">🛰️ <span data-i18n="nav_tracking">Fraud Reporting &amp; Tracking</span></button>
+        <button class="nav-item" data-view="volunteer" onclick="navigate('volunteer')">🤝 <span data-i18n="nav_volunteer">Cyber Volunteer</span></button>
+        <button class="nav-item" data-view="learning" onclick="navigate('learning')">🎓 <span data-i18n="nav_learning">Learning Center</span></button>
+
+        <div class="nav-group-label">Account &amp; Governance</div>
+        <button class="nav-item" data-view="login" onclick="navigate('login')">🔐 <span data-i18n="nav_login">Login / 2FA Security</span></button>
+        <button class="nav-item" data-view="admin" onclick="navigate('admin')">🛡️ <span data-i18n="nav_admin">Admin Control Panel</span></button>
+        <button class="nav-item" data-view="help" onclick="navigate('help')">💬 <span data-i18n="nav_help">Help &amp; Feedback</span></button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>📊 Cyber Defence Command Dashboard</h1>
+              <p>Unified overview of automated checks, false-positive human reviews, J.A.R.V.I.S. vs U.L.T.R.O.N. threat posture, and learning progress.</p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-jarvis btn-sm" onclick="runFalsePositiveDemo()">▶ Run False-Positive Demo</button>
+              <button class="btn btn-primary btn-sm" onclick="navigate('checker')">🔍 Analyze Content</button>
+              <button class="btn btn-danger btn-sm" onclick="navigate('report')">🚨 Report Cybercrime</button>
+            </div>
+          </div>
+
+          <div class="grid grid-4 mb-2" id="dashboard-kpis"></div>
+
+          <div class="grid grid-2 mb-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">⚡ J.A.R.V.I.S. vs U.L.T.R.O.N. Threat Indicator</h2>
+                <button class="btn btn-sm" onclick="navigate('defence')">Open Defence Protocol →</button>
+              </div>
+              <div id="dash-threat-gauge"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🎓 Learning &amp; Awareness Snapshot</h2>
+                <button class="btn btn-sm" onclick="navigate('learning')">Open Learning Center →</button>
+              </div>
+              <div id="dash-learning-snapshot"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🛰️ Recent Fraud Reports &amp; Review Status</h2>
+              <button class="btn btn-sm" onclick="navigate('tracking')">View All Reports →</button>
+            </div>
+            <div id="dash-recent-reports" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 2. J.A.R.V.I.S. vs U.L.T.R.O.N. DIGITAL DEFENCE PROTOCOL (Phase 2 Doomsday UI) -->
+        <section id="view-defence" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>⚡ J.A.R.V.I.S. vs U.L.T.R.O.N. — Digital Defence Protocol</h1>
+              <p>Phase 2 Challenge: Distinguish <strong>Automated Rule Results</strong> from <strong>Manual Reviewer Verdicts</strong>. Cleared false-positives move to <strong>J.A.R.V.I.S.</strong>; suspicious &amp; inconclusive cases stay under <strong>U.L.T.R.O.N.</strong></p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-warn btn-sm" onclick="runFalsePositiveDemo()">🧪 Demonstrate False-Positive Move</button>
+              <button class="btn btn-sm" onclick="navigate('tracking')">📋 Review Queue</button>
+            </div>
+          </div>
+
+          <div class="card mb-2" id="defence-threat-banner"></div>
+
+          <div class="defence-grid">
+            <div class="card panel-jarvis">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" style="color:#34d399;">🟢 J.A.R.V.I.S. — Cleared &amp; Verified Safe</h2>
+                  <div class="small muted">Reviewed content classified as <strong>Legitimate</strong> (original automated alert preserved for audit)</div>
+                </div>
+                <span class="badge badge-jarvis" id="jarvis-count-badge">0 Cleared</span>
+              </div>
+              <div id="jarvis-panel-list"></div>
+            </div>
+
+            <div class="card panel-ultron">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" style="color:#f87171;">🔴 U.L.T.R.O.N. — Suspicious &amp; Unresolved</h2>
+                  <div class="small muted">Confirmed <strong>Suspicious</strong>, pending review, or <strong>Inconclusive</strong> reports</div>
+                </div>
+                <span class="badge badge-ultron" id="ultron-count-badge">0 Active</span>
+              </div>
+              <div id="ultron-panel-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INSTRUCTIONS BOARD -->
+        <section id="view-instructions" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>📋 Cyber Defence Instructions Board</h1>
+              <p>Operational guide for Citizens, Cybersecurity Reviewers, and Administrators — including Automated Limitations &amp; Phase 2 Review Protocol.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-2">
+            <div class="card">
+              <h3>1️⃣ Phase 1: Detection &amp; Awareness</h3>
+              <ul class="small" style="line-height:1.75; padding-left:18px;">
+                <li><strong>Suspicious Activity Checker:</strong> Paste any SMS, WhatsApp, email body, or URL to inspect triggered rule-based risk indicators and IBM heuristic score.</li>
+                <li><strong>QR &amp; Email &amp; Password Tools:</strong> Verify UPI QR links before paying, inspect SPF/DKIM/DMARC headers, and check passwords locally with zero upload.</li>
+                <li><strong>Learning Center:</strong> Study simulated scam vs legitimate messages, take quizzes, and track your score history.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>2️⃣ Phase 2: False Positives &amp; J.A.R.V.I.S. vs U.L.T.R.O.N.</h3>
+              <ul class="small" style="line-height:1.75; padding-left:18px;">
+                <li><strong>Why Automated Checks Fail:</strong> Rule-based checkers flag keywords like <em>"urgent"</em> or <em>"verify account"</em> even inside authentic bank/university notices.</li>
+                <li><strong>User Action:</strong> Click <strong>Request Review</strong> on any flagged result or fraud report.</li>
+                <li><strong>Reviewer Action:</strong> Classify as <strong>Legitimate</strong>, <strong>Suspicious</strong>, or <strong>Inconclusive</strong> with a mandatory reason.</li>
+                <li><strong>Protocol Routing:</strong> <em>Legitimate</em> moves to <strong>J.A.R.V.I.S.</strong>; <em>Inconclusive</em> remains unresolved under <strong>U.L.T.R.O.N.</strong>; original automated scores are never overwritten!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3️⃣ Architecture &amp; GitHub Deployment Guide</h3>
+            <p class="small muted">
+              This repository runs in <strong>3 interchangeable modes</strong>: (A) Pure Static HTML/JS for instant GitHub Pages viewing, (B) <strong>Java 21</strong> HTTP/REST server on port <code>8080</code>, or (C) <strong>Python 3 + SQLite + IBM Watson NLU</strong> server on port <code>8000</code>.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. RISK BOARD -->
+        <section id="view-riskboard" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🌐 Live Cyber Risk Board</h1>
+              <p>Real-time risk indicator telemetry, automated vs manual classification breakdown, and IBM Threat Intelligence feed.</p>
+            </div>
+          </div>
+          <div id="riskboard-content"></div>
+        </section>
+
+        <!-- 5. SUSPICIOUS ACTIVITY CHECKER -->
+        <section id="view-checker" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🔍 Suspicious Activity Checker</h1>
+              <p>Inspect messages, links, or payment notices with transparent explained risk indicators (Automated Rule Engine + IBM NLU Heuristic Adapter).</p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-sm btn-warn" onclick="loadCheckerPreset('false_positive')">Load Legitimate Flagged Sample (False Positive)</button>
+              <button class="btn btn-sm btn-danger" onclick="loadCheckerPreset('phishing')">Load Phishing Sample</button>
+              <button class="btn btn-sm btn-jarvis" onclick="loadCheckerPreset('safe')">Load Clean Sample</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <label for="checker-input">Message, SMS, Email Body, or URL to Analyze</label>
+              <textarea id="checker-input" rows="7" placeholder="Paste suspicious SMS, UPI alert, URL, or official bank notice here..."></textarea>
+              <div class="grid grid-2 mt-1">
+                <div>
+                  <label for="checker-channel">Channel</label>
+                  <select id="checker-channel">
+                    <option value="SMS / WhatsApp">SMS / WhatsApp</option>
+                    <option value="Email">Email</option>
+                    <option value="Web URL">Web URL</option>
+                    <option value="Payment Request">Payment Request</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="checker-engine">Analysis Engine</label>
+                  <select id="checker-engine">
+                    <option value="hybrid">Rule-Based + IBM NLU Heuristic</option>
+                    <option value="rules">Rule-Based Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary" onclick="runSuspiciousCheck()">⚡ Run Risk Analysis</button>
+                <button class="btn" onclick="document.getElementById('checker-input').value=''">Clear</button>
+              </div>
+            </div>
+
+            <div class="card" id="checker-result-card">
+              <div class="card-header">
+                <h2 class="card-title">Explained Risk Indicators</h2>
+                <span class="badge badge-info">Awaiting Input</span>
+              </div>
+              <p class="small muted">Submit content on the left—or click one of the preset samples above—to inspect every rule triggered, severity score, and false-positive review options.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. QR CODE SCANNER -->
+        <section id="view-qr" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>📱 QR Code Payment &amp; Link Scanner</h1>
+              <p>Detect suspicious UPI payment requests, hidden collect-money traps, URL shorteners, and lookalike banking domains.</p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-sm btn-danger" onclick="loadQrPreset('scam_upi')">Sample Scam UPI</button>
+              <button class="btn btn-sm btn-warn" onclick="loadQrPreset('phish_url')">Sample Phishing QR</button>
+              <button class="btn btn-sm btn-jarvis" onclick="loadQrPreset('safe_upi')">Sample Verified Merchant</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <label for="qr-payload">Decoded QR Payload / Payment URI / URL</label>
+              <textarea id="qr-payload" rows="4" placeholder="upi://pay?pa=merchant@okaxis&pn=Shop&am=499&cu=INR  OR  https://..."></textarea>
+              <div class="mt-2">
+                <label for="qr-file-input">Or Upload a QR Image File (optional camera/image inspection)</label>
+                <input type="file" id="qr-file-input" accept="image/*" onchange="handleQrImageUpload(event)" />
+              </div>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary" onclick="runQrAnalysis()">🔍 Scan QR Payload</button>
+              </div>
+              <div id="qr-image-preview" class="mt-2"></div>
+            </div>
+            <div class="card" id="qr-result-card">
+              <div class="card-header"><h2 class="card-title">QR Security Verdict</h2></div>
+              <p class="small muted">Load a sample or paste any `upi://pay` or web QR payload to analyze payee VPA, amount locks, domain reputation, and scam keywords.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. EMAIL HEADER ANALYZER -->
+        <section id="view-email" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>✉️ Email Header Analyzer</h1>
+              <p>Audit raw SMTP headers to spot spoofed senders, `From` vs `Return-Path` / `Reply-To` mismatches, and SPF/DKIM/DMARC failures.</p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-sm btn-danger" onclick="loadEmailPreset('spoofed')">Load Spoofed Phishing Header</button>
+              <button class="btn btn-sm btn-jarvis" onclick="loadEmailPreset('legit')">Load Legitimate Header</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <label for="email-header-input">Paste Raw Email Headers</label>
+              <textarea id="email-header-input" rows="10" class="mono small" placeholder="From: ...&#10;Return-Path: ...&#10;Authentication-Results: spf=fail dkim=fail dmarc=fail"></textarea>
+              <div class="mt-2">
+                <button class="btn btn-primary" onclick="runEmailAnalysis()">🔎 Analyze Email Headers</button>
+              </div>
+            </div>
+            <div class="card" id="email-result-card">
+              <div class="card-header"><h2 class="card-title">Header Forensics Report</h2></div>
+              <p class="small muted">Paste raw headers or load a preset to inspect authentication results and routing hops.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. PASSWORD STRENGTH CHECKER -->
+        <section id="view-password" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🔑 Local Password Strength Checker</h1>
+              <p>100% client-side evaluation — your password never leaves your browser. Computes Shannon entropy, crack time, and NIST/OWASP hygiene.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <label for="pw-input">Enter Password to Evaluate Locally</label>
+              <div class="flex-row">
+                <input id="pw-input" type="password" placeholder="Type a password to test..." oninput="evaluatePasswordLocal()" style="flex:1;" />
+                <button class="btn btn-sm" type="button" onclick="togglePwVisibility()">👁️ Show</button>
+              </div>
+              <div class="flex-row mt-2">
+                <button class="btn btn-jarvis btn-sm" type="button" onclick="generateStrongPassphrase()">⚡ Generate Strong Passphrase</button>
+                <button class="btn btn-sm" type="button" onclick="copyGeneratedPw()">📋 Copy</button>
+              </div>
+              <div id="pw-meter-area" class="mt-2"></div>
+            </div>
+            <div class="card" id="pw-checklist-card">
+              <div class="card-header"><h2 class="card-title">Security &amp; Entropy Breakdown</h2></div>
+              <p class="small muted">Start typing a password to view bit-entropy, estimated brute-force resistance, and pattern warnings.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. REPORT CYBER CRIME -->
+        <section id="view-report" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🚨 Report Cyber Crime</h1>
+              <p>Submit a structured cybercrime or fraud complaint. Automatically evaluates initial risk, generates a Case ID, and routes to Fraud Tracking &amp; U.L.T.R.O.N.</p>
+            </div>
+          </div>
+
+          <div class="card" style="max-width:860px;">
+            <form id="crime-report-form" onsubmit="submitCybercrimeReport(event)">
+              <div class="grid grid-2">
+                <div>
+                  <label for="rep-category">Incident Category</label>
+                  <select id="rep-category" required>
+                    <option value="UPI / QR Payment Fraud">UPI / QR Payment Fraud</option>
+                    <option value="Phishing / Spoofed Message">Phishing / Spoofed Message</option>
+                    <option value="Identity Theft / Account Takeover">Identity Theft / Account Takeover</option>
+                    <option value="Investment / Job Scam">Investment / Job Scam</option>
+                    <option value="False Positive Escalation">False Positive Escalation</option>
+                    <option value="Malware / Ransomware">Malware / Ransomware</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="rep-channel">Channel / Platform</label>
+                  <input id="rep-channel" type="text" placeholder="e.g., WhatsApp, Email, UPI App, Website" required />
+                </div>
+              </div>
+              <div class="grid grid-2 mt-2">
+                <div>
+                  <label for="rep-suspect">Suspect Handle / URL / Email (Optional)</label>
+                  <input id="rep-suspect" type="text" placeholder="e.g., pay-kyc@ybl or http://verify-bank-in.com" />
+                </div>
+                <div>
+                  <label for="rep-loss">Estimated Financial Loss (USD / INR)</label>
+                  <input id="rep-loss" type="text" placeholder="e.g., ₹0 or ₹15,000" value="₹0" />
+                </div>
+              </div>
+              <div class="mt-2">
+                <label for="rep-content">Suspicious Message / Incident Evidence</label>
+                <textarea id="rep-content" rows="5" required placeholder="Paste the exact message, transaction details, or description of what happened..."></textarea>
+              </div>
+              <div class="flex-row mt-2">
+                <button type="submit" class="btn btn-danger">🚨 Submit Cybercrime Report</button>
+                <button type="button" class="btn" onclick="openSosModal()">Need Official Helpline (1930)?</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 10. FRAUD REPORTING & TRACKING -->
+        <section id="view-tracking" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🛰️ Fraud Reporting &amp; Tracking</h1>
+              <p>Track all reports, request human review on false positives, and inspect Automated vs Manual Review classifications.</p>
+            </div>
+            <div class="flex-row">
+              <select id="tracking-filter" class="select-compact" onchange="renderTracking()">
+                <option value="ALL">All Reports</option>
+                <option value="PENDING_REVIEW">Review Requested</option>
+                <option value="LEGITIMATE">Manual: Legitimate (J.A.R.V.I.S.)</option>
+                <option value="SUSPICIOUS">Manual: Suspicious (U.L.T.R.O.N.)</option>
+                <option value="INCONCLUSIVE">Manual: Inconclusive (U.L.T.R.O.N.)</option>
+              </select>
+              <input id="tracking-search" type="text" placeholder="Search Case ID or text..." oninput="renderTracking()" style="width:220px;" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="tracking-table-wrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 11. CYBER VOLUNTEER -->
+        <section id="view-volunteer" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🤝 Cyber Volunteer Defence Network</h1>
+              <p>Join community cyber volunteers to verify phishing domains, educate citizens, and triage false-positive alerts.</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Register as a Cyber Volunteer</h2></div>
+              <form onsubmit="registerVolunteer(event)">
+                <label for="vol-name">Full Name</label>
+                <input id="vol-name" type="text" required placeholder="Your name" />
+                <label for="vol-skill" class="mt-1">Primary Specialty</label>
+                <select id="vol-skill">
+                  <option>Phishing &amp; OSINT Triage</option>
+                  <option>UPI &amp; Payment Fraud Awareness</option>
+                  <option>Email Header Forensics</option>
+                  <option>Community Educator</option>
+                </select>
+                <label for="vol-region" class="mt-1">City / Region</label>
+                <input id="vol-region" type="text" required placeholder="e.g., Bengaluru / Remote" />
+                <button class="btn btn-jarvis mt-2" type="submit">🤝 Join Volunteer Grid</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Active Volunteer Missions &amp; Roster</h2></div>
+              <div id="volunteer-missions"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. LEARNING CENTER -->
+        <section id="view-learning" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🎓 Cybersecurity Awareness &amp; Interactive Learning Center</h1>
+              <p>Explore simulated scam vs legitimate examples, complete interactive quizzes, and track your Quiz Progress &amp; Score History.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3 mb-2" id="learning-progress-cards"></div>
+
+          <div class="grid grid-2 mb-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">🧪 Simulated Examples (Spot Scam vs False Positive)</h2></div>
+              <div id="learning-examples"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">📝 Interactive Awareness Quiz</h2>
+                <span class="badge badge-info" id="quiz-progress-badge">0 / 5 Answered</span>
+              </div>
+              <div id="learning-quiz-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">🏆 Quiz Score History</h2></div>
+            <div id="quiz-history-wrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 13. LOGIN / SIGN IN + 2FA -->
+        <section id="view-login" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🔐 Login / Sign In &amp; Two-Factor Authentication (2FA)</h1>
+              <p>Authenticate as Citizen, Reviewer, or Admin with simulated 6-digit TOTP Two-Factor Verification.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card" id="login-auth-card"></div>
+            <div class="card" id="twofa-setup-card"></div>
+          </div>
+        </section>
+
+        <!-- 14. ADMIN CONTROL PANEL -->
+        <section id="view-admin" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>🛡️ Admin Control Panel</h1>
+              <p>Manage registered users, 2FA enforcement, complaint escalations, and reviewer classifications.</p>
+            </div>
+          </div>
+          <div class="grid grid-2 mb-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">👥 User Management</h2></div>
+              <div id="admin-users-wrap" class="table-wrap"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">📜 Governance &amp; Audit Log</h2></div>
+              <div id="admin-audit-log"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">⚖️ Pending Complaints &amp; Manual Reviewer Desk</h2></div>
+            <div id="admin-complaints-wrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 15. HELP & FEEDBACK -->
+        <section id="view-help" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1>💬 Help &amp; Feedback Center</h1>
+              <p>Frequently asked questions, official escalation channels, and user feedback submission.</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">❓ Frequently Asked Questions</h2></div>
+              <div class="defence-item">
+                <strong>Why did a legitimate bank/IT message get flagged?</strong>
+                <p class="small muted mb-0">Rule-based scanners flag high-risk phrases like "urgent" or "verify account". Use <strong>Request Review</strong> so a human reviewer can clear it into <strong>J.A.R.V.I.S.</strong> while keeping the original automated trace.</p>
+              </div>
+              <div class="defence-item">
+                <strong>Does the Password Checker send my password to a server?</strong>
+                <p class="small muted mb-0">No. Password entropy and rule checks execute 100% locally in your browser.</p>
+              </div>
+              <div class="defence-item">
+                <strong>How do I run the Java or Python backend?</strong>
+                <p class="small muted mb-0">GitHub Pages works with zero server! Locally, run <code>java -cp backend-java/out com.aegis.AegisServer</code> or <code>python backend-python/app.py</code>.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">📝 Submit Feedback</h2></div>
+              <form onsubmit="submitFeedback(event)">
+                <label for="fb-name">Your Name</label>
+                <input id="fb-name" type="text" required placeholder="Name or Alias" />
+                <label for="fb-rating" class="mt-1">Experience Rating</label>
+                <select id="fb-rating">
+                  <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+                  <option value="4">⭐⭐⭐⭐ Good (4/5)</option>
+                  <option value="3">⭐⭐⭐ Average (3/5)</option>
+                  <option value="2">⭐⭐ Needs Improvement (2/5)</option>
+                </select>
+                <label for="fb-msg" class="mt-1">Feedback / Suggestion</label>
+                <textarea id="fb-msg" rows="4" required placeholder="Tell us how to improve AEGIS Cyber Defence..."></textarea>
+                <button class="btn btn-primary mt-2" type="submit">Send Feedback</button>
+              </form>
+              <div id="feedback-list" class="mt-2"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Reviewer Classification Modal (Phase 2 Confidential Surprise) -->
+  <div id="review-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <h2 class="card-title">⚖️ Manual Reviewer Classification</h2>
+        <button class="btn btn-sm" type="button" onclick="closeModal('review-modal')">✕</button>
+      </div>
+      <div id="review-modal-summary" class="defence-item"></div>
+      <form onsubmit="submitManualReview(event)">
+        <input type="hidden" id="rev-report-id" />
+        <label for="rev-verdict">Manual Classification Verdict</label>
+        <select id="rev-verdict" required>
+          <option value="LEGITIMATE">🟢 Legitimate (False Positive — Move to J.A.R.V.I.S.)</option>
+          <option value="SUSPICIOUS">🔴 Suspicious (Confirmed Threat — Keep under U.L.T.R.O.N.)</option>
+          <option value="INCONCLUSIVE">🟡 Inconclusive (Keep Unresolved under U.L.T.R.O.N.)</option>
+        </select>
+        <label for="rev-reason" class="mt-2">Recorded Reviewer Reason (Required)</label>
+        <textarea id="rev-reason" rows="3" required placeholder="Explain why this automated alert is legitimate, suspicious, or inconclusive..."></textarea>
+        <div class="flex-row mt-2" style="justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal('review-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Manual Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Emergency SOS Modal -->
+  <div id="sos-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <h2 class="card-title" style="color:#f87171;">🚨 Emergency Cybercrime Reporting</h2>
+        <button class="btn btn-sm" type="button" onclick="closeModal('sos-modal')">✕</button>
+      </div>
+      <div class="defence-item">
+        <strong>Official Cybercrime Helplines</strong>
+        <ul class="small" style="padding-left:18px; line-height:1.7;">
+          <li><strong>India National Cyber Helpline:</strong> Dial <span class="mono">1930</span> | <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></li>
+          <li><strong>USA FBI IC3:</strong> <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a></li>
+          <li><strong>UK Action Fraud:</strong> <a href="https://www.actionfraud.police.uk" target="_blank" rel="noopener">actionfraud.police.uk</a></li>
+          <li><strong>EU Europol:</strong> <a href="https://www.europol.europa.eu/report-a-crime" target="_blank" rel="noopener">europol.europa.eu</a></li>
+        </ul>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button class="btn btn-danger" onclick="closeModal('sos-modal'); navigate('report');">Open Report Form</button>
+        <button class="btn" onclick="closeModal('sos-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accept Cookies Banner -->
+  <div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="Cookie Consent">
+    <div style="flex:1; min-width:240px;">
+      <strong data-i18n="cookie_title">Security &amp; Privacy Cookie Preferences</strong>
+      <p class="small muted" style="margin:4px 0 0;" data-i18n="cookie_desc">We use essential local storage cookies to remember your 2FA session, theme, language, quiz scores, and fraud report state.</p>
+    </div>
+    <div class="flex-row">
+      <button type="button" class="btn btn-sm" onclick="savePortalCookies('essential')" data-i18n="cookie_essential">Essential Only</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="savePortalCookies('all')" data-i18n="cookie_accept">Accept All Cookies</button>
+    </div>
+  </div>
+
+  <button class="btn btn-sos floating-sos" type="button" onclick="openSosModal()">🚨 SOS Help</button>
+  <div id="toast-box" class="toast-box"></div>
+
+  <script src="js/bg3d.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

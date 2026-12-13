@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS Cyber Defence | Welcome Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Dynamic 3D Background Stage -->
+  <div class="bg3d-stage" aria-hidden="true">
+    <div id="bg3d-layer" class="bg3d-layer"></div>
+    <div class="bg3d-scrim"></div>
+    <canvas id="bg3d-particles"></canvas>
+  </div>
+
+  <div class="app-layer">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🛡️</div>
+        <div>
+          <span data-i18n="brand_title">AEGIS CYBER DEFENCE</span>
+          <span class="brand-sub" data-i18n="brand_sub">J.A.R.V.I.S. vs U.L.T.R.O.N. Protocol</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span class="badge badge-info" title="Active 3D Scene">🎥 <span id="active-3d-label">Cyber Vault Portal</span></span>
+
+        <select id="lang-select-welcome" class="select-compact lang-select" aria-label="Language">
+          <option value="en">🌐 English</option>
+          <option value="hi">🌐 हिन्दी</option>
+          <option value="es">🌐 Español</option>
+          <option value="fr">🌐 Français</option>
+        </select>
+
+        <button id="theme-toggle-btn" class="btn btn-sm" type="button" onclick="toggleWelcomeTheme()">
+          🌙 <span data-i18n="theme_toggle">Theme</span>
+        </button>
+
+        <button class="btn btn-sm btn-sos" type="button" onclick="openSosModal()">
+          🚨 <span data-i18n="btn_sos">Emergency Help (SOS)</span>
+        </button>
+
+        <a href="portal.html#login" class="btn btn-sm btn-primary" data-i18n="btn_signin">Login / Sign In + 2FA</a>
+      </div>
+    </header>
+
+    <!-- Welcome Hero Content -->
+    <main class="hero-container">
+      <section class="hero-banner">
+        <div>
+          <span class="badge badge-info" data-i18n="welcome_badge">Digital Defence Protocol • Python + Java + HTML + IBM Ready</span>
+          <h1 class="hero-title">
+            <span data-i18n="welcome_title">Defend Every Click with</span><br />
+            <span class="gradient-text" data-i18n="welcome_highlight">Transparent Cyber Intelligence</span>
+          </h1>
+          <p class="hero-lead" data-i18n="welcome_lead">
+            Analyze suspicious messages, inspect UPI QR payment links, audit email headers, check password strength locally, report cybercrime, and experience the Phase 2 J.A.R.V.I.S. vs U.L.T.R.O.N. false-positive review protocol.
+          </p>
+
+          <div class="hero-actions">
+            <a href="portal.html#dashboard" class="btn btn-lg btn-primary" data-i18n="btn_enter_portal">🚀 Enter Cyber Defence Portal</a>
+            <a href="portal.html#defence" class="btn btn-lg btn-jarvis">⚡ J.A.R.V.I.S. vs U.L.T.R.O.N.</a>
+            <a href="portal.html#checker" class="btn btn-lg">🔍 Suspicious Activity Checker</a>
+            <a href="portal.html#login" class="btn btn-lg">🔐 Login / 2FA</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🛰️ Live Defence Architecture</h2>
+            <span class="badge badge-safe">GitHub &amp; Local Ready</span>
+          </div>
+          <p class="small muted mb-2">
+            Engineered with pure <strong>HTML5/CSS3/JS</strong> frontend + <strong>Java 21</strong> &amp; <strong>Python 3</strong> REST APIs + <strong>IBM Watson NLU</strong> risk adapter. Works 100% statically on GitHub Pages or locally with backend servers!
+          </p>
+          <div class="grid grid-2">
+            <div class="defence-item" style="margin-bottom:0;">
+              <div class="badge badge-jarvis mb-1">J.A.R.V.I.S. Cleared</div>
+              <div class="small muted">Human-reviewed &amp; cleared legitimate items (false-positive rescue).</div>
+            </div>
+            <div class="defence-item" style="margin-bottom:0;">
+              <div class="badge badge-ultron mb-1">U.L.T.R.O.N. Threats</div>
+              <div class="small muted">Confirmed suspicious &amp; unresolved inconclusive alerts.</div>
+            </div>
+          </div>
+          <div class="mt-2 flex-row">
+            <a href="portal.html#instructions" class="btn btn-sm">📋 Instructions Board</a>
+            <a href="portal.html#learning" class="btn btn-sm">🎓 Learning Center</a>
+            <button type="button" class="btn btn-sm" onclick="openCookieModal()">🍪 Cookie Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Scene Switcher Preview -->
+      <section class="card mb-2">
+        <div class="card-header">
+          <h2 class="card-title">🎨 Dynamic Per-Page 3D Backgrounds (Click to Preview)</h2>
+          <span class="small muted">Every portal page automatically switches to a matching 3D cyber environment with mouse parallax</span>
+        </div>
+        <div class="bg-preview-strip" id="welcome-bg-strip">
+          <div class="bg-thumb active" onclick="previewScene('welcome', this)">
+            <img src="assets/backgrounds/bg-vault-door.jpg" alt="Vault Door 3D" />
+            <span>Welcome &amp; Guide</span>
+          </div>
+          <div class="bg-thumb" onclick="previewScene('login', this)">
+            <img src="assets/backgrounds/bg-shield-vault.jpg" alt="Shield Vault 3D" />
+            <span>Login / 2FA / Admin</span>
+          </div>
+          <div class="bg-thumb" onclick="previewScene('dashboard', this)">
+            <img src="assets/backgrounds/bg-holo-laptop.jpg" alt="Holo Laptop 3D" />
+            <span>Dashboard &amp; Learn</span>
+          </div>
+          <div class="bg-thumb" onclick="previewScene('riskboard', this)">
+            <img src="assets/backgrounds/bg-cyber-globe.jpg" alt="Cyber Globe 3D" />
+            <span>Risk &amp; Tracking</span>
+          </div>
+          <div class="bg-thumb" onclick="previewScene('checker', this)">
+            <img src="assets/backgrounds/bg-web-lock.jpg" alt="Web Lock 3D" />
+            <span>Checker / QR / Mail</span>
+          </div>
+          <div class="bg-thumb" onclick="previewScene('defence', this)">
+            <img src="assets/backgrounds/bg-hacker-matrix.jpg" alt="Hacker Matrix 3D" />
+            <span>Report &amp; Defence</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete Feature Directory -->
+      <section class="grid grid-3">
+        <a href="portal.html#checker" class="card">
+          <h3>🔎 Suspicious Activity &amp; Risk Board</h3>
+          <p class="small muted">Rule-based + IBM heuristic scoring with explained risk indicators, false-positive review requests, and live Risk Board.</p>
+        </a>
+        <a href="portal.html#defence" class="card">
+          <h3>🤖 J.A.R.V.I.S. vs U.L.T.R.O.N.</h3>
+          <p class="small muted">Phase 2 Doomsday UI Challenge: separate cleared content from active/inconclusive threats while preserving original automated verdicts.</p>
+        </a>
+        <a href="portal.html#qr" class="card">
+          <h3>📱 QR, Email &amp; Password Suite</h3>
+          <p class="small muted">Detect malicious UPI payment QR links, trace spoofed SPF/DKIM/DMARC email headers, and test password entropy 100% locally.</p>
+        </a>
+        <a href="portal.html#report" class="card">
+          <h3>🚨 Cybercrime Report &amp; Tracking</h3>
+          <p class="small muted">Submit structured fraud complaints, get a Case ID, track resolution status, and request human reviewer classification.</p>
+        </a>
+        <a href="portal.html#learning" class="card">
+          <h3>🎓 Learning Center &amp; Volunteers</h3>
+          <p class="small muted">Interactive scam simulations, cybersecurity quizzes with score history &amp; progress bars, plus Cyber Volunteer community missions.</p>
+        </a>
+        <a href="portal.html#admin" class="card">
+          <h3>🛡️ Admin Panel, 2FA &amp; Help</h3>
+          <p class="small muted">Role-based login with 6-digit 2FA verification, Admin user &amp; complaint management, FAQ, and Feedback portal.</p>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <!-- Accept Cookies Banner -->
+  <div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="Cookie Consent">
+    <div style="flex:1; min-width: 260px;">
+      <strong data-i18n="cookie_title">Security &amp; Privacy Cookie Preferences</strong>
+      <p class="small muted" style="margin:4px 0 0;" data-i18n="cookie_desc">
+        We use essential local storage cookies to remember your 2FA session, theme, language, quiz scores, and fraud report state.
+      </p>
+    </div>
+    <div class="flex-row">
+      <button type="button" class="btn btn-sm" onclick="openCookieModal()">⚙️ Customize</button>
+      <button type="button" class="btn btn-sm" onclick="saveCookies('essential')" data-i18n="cookie_essential">Essential Only</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="saveCookies('all')" data-i18n="cookie_accept">Accept All Cookies</button>
+    </div>
+  </div>
+
+  <!-- Cookie Preferences Modal -->
+  <div id="cookie-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <h2 class="card-title">🍪 Cookie &amp; Privacy Control</h2>
+        <button class="btn btn-sm" type="button" onclick="closeModal('cookie-modal')">✕</button>
+      </div>
+      <div class="defence-item">
+        <strong>Essential Security Storage (Always Active)</strong>
+        <p class="small muted mb-1">Stores 2FA session state, theme preference, language selection, and local fraud report queue.</p>
+      </div>
+      <div class="defence-item">
+        <label class="flex-row" style="cursor:pointer;">
+          <input type="checkbox" id="cookie-analytics" style="width:auto;" checked />
+          <span><strong>Telemetry &amp; Learning Progress</strong> — Saves quiz score history and risk indicator metrics locally.</span>
+        </label>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button class="btn" type="button" onclick="saveCookies('essential')">Save Essential</button>
+        <button class="btn btn-primary" type="button" onclick="saveCookies('all')">Save &amp; Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency SOS Modal -->
+  <div id="sos-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <h2 class="card-title" style="color:#f87171;">🚨 Emergency Cybercrime Reporting</h2>
+        <button class="btn btn-sm" type="button" onclick="closeModal('sos-modal')">✕</button>
+      </div>
+      <p class="small muted">If you just experienced financial fraud or account compromise, act immediately:</p>
+      <div class="defence-item">
+        <strong>Official Cybercrime Helplines</strong>
+        <ul class="small" style="padding-left:18px; line-height:1.7;">
+          <li><strong>India National Helpline:</strong> Dial <span class="mono">1930</span> or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></li>
+          <li><strong>USA FBI IC3:</strong> <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a></li>
+          <li><strong>UK Action Fraud:</strong> <a href="https://www.actionfraud.police.uk" target="_blank" rel="noopener">actionfraud.police.uk</a> (0300 123 2040)</li>
+          <li><strong>EU Europol Cybercrime:</strong> <a href="https://www.europol.europa.eu/report-a-crime" target="_blank" rel="noopener">europol.europa.eu</a></li>
+        </ul>
+      </div>
+      <div class="defence-item">
+        <strong>Immediate 60-Second Containment</strong>
+        <p class="small muted" style="margin:4px 0 0;">1. Call your bank to freeze UPI/cards. 2. Revoke active sessions &amp; enable 2FA. 3. Preserve screenshots, UTR/transaction IDs, and sender headers.</p>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <a href="portal.html#report" class="btn btn-danger">File Incident in AEGIS Now</a>
+        <button class="btn" type="button" onclick="closeModal('sos-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-sos floating-sos" type="button" onclick="openSosModal()">🚨 SOS Help</button>
+
+  <script src="js/bg3d.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AegisBG3D.init();
+      AegisBG3D.setScene('welcome');
+
+      const savedTheme = localStorage.getItem('aegis_theme') || 'dark';
+      if (savedTheme === 'light') document.body.classList.add('theme-light');
+
+      const lang = AegisI18n.getLang();
+      AegisI18n.applyLanguage(lang);
+      document.getElementById('lang-select-welcome').addEventListener('change', (e) => {
+        AegisI18n.applyLanguage(e.target.value);
+      });
+
+      if (!localStorage.getItem('aegis_cookies')) {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+      }
+    });
+
+    function previewScene(sceneKey, el) {
+      AegisBG3D.setScene(sceneKey);
+      document.querySelectorAll('#welcome-bg-strip .bg-thumb').forEach((t) => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function toggleWelcomeTheme() {
+      document.body.classList.toggle('theme-light');
+      localStorage.setItem('aegis_theme', document.body.classList.contains('theme-light') ? 'light' : 'dark');
+    }
+
+    function saveCookies(level) {
+      localStorage.setItem('aegis_cookies', JSON.stringify({
+        level,
+        analytics: level === 'all' ? true : Boolean(document.getElementById('cookie-analytics')?.checked),
+        savedAt: new Date().toISOString()
+      }));
+      document.getElementById('cookie-banner').classList.add('hidden');
+      closeModal('cookie-modal');
+    }
+
+    function openCookieModal() { document.getElementById('cookie-modal').classList.add('open'); }
+    function openSosModal() { document.getElementById('sos-modal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  </script>
+</body>
+</html>
